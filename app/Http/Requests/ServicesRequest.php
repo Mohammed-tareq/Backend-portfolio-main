@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class ServicesRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        $data = [
+            'title'       => 'required|string|max:255',
+            'description' => 'required|string',
+            'icon'        => 'required|string|in:code,ui&ux,database,web,iot,mobile,hardware,backend,frontend',
+        ];
+
+        if ($this->method() == 'PUT') {
+            $data['title'] = 'sometimes|string|max:255';
+            $data['description'] = 'sometimes|string';
+            $data['icon'] = 'sometimes|string|in:code,ui&ux,database,web,iot,mobile,hardware,backend,frontend';
+        }
+
+        return $data;
+    }
+}
